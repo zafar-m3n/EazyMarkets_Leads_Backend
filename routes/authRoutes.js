@@ -4,11 +4,12 @@ const router = express.Router();
 
 const { login, getProfile, updatePassword } = require("../controllers/authController");
 const authMiddleware = require("../middlewares/authMiddleware");
+const { loginLimiter } = require("../middlewares/rateLimitMiddleware");
 
 // =============================
 // Public routes
 // =============================
-router.post("/login", login);
+router.post("/login", loginLimiter, login);
 
 // =============================
 // Protected routes

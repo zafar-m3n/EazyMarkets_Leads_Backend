@@ -15,6 +15,7 @@ const {
 
 const authMiddleware = require("../middlewares/authMiddleware");
 const roleMiddleware = require("../middlewares/roleMiddleware");
+const { leadLimiter } = require("../middlewares/rateLimitMiddleware");
 
 // All routes require authentication
 router.use(authMiddleware);
@@ -25,7 +26,7 @@ router.use(authMiddleware);
  * =============================
  */
 router.get("/", roleMiddleware(["admin", "manager", "sales_rep"]), getLeads);
-router.get("/:id", roleMiddleware(["admin", "manager", "sales_rep"]), getLeadById);
+router.get("/:id", roleMiddleware(["admin", "manager", "sales_rep"]), leadLimiter, getLeadById);
 router.put("/:leadId/notes/:noteId", roleMiddleware(["admin", "manager", "sales_rep"]), updateLeadNote);
 
 /**

@@ -3,6 +3,7 @@ require("dotenv").config();
 
 const { User, Role } = require("../models");
 const { resError } = require("../utils/responseUtil");
+const { userLimiter } = require("./rateLimitMiddleware");
 
 const authMiddleware = async (req, res, next) => {
   const authHeader = req.headers["authorization"];
@@ -35,7 +36,7 @@ const authMiddleware = async (req, res, next) => {
     }
 
     req.user = { id: user.id, email: user.email, role: user.Role?.value };
-    return next();
+    return userLimiter(req, res, next);
   } catch (err) {
     console.error("Auth Error:", err);
     return resError(res, "Internal server error", 500);
